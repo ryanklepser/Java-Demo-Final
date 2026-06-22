@@ -50,7 +50,9 @@ import org.springframework.retry.policy.CompositeRetryPolicy;
 import org.springframework.retry.policy.SimpleRetryPolicy;
 import org.springframework.retry.policy.TimeoutRetryPolicy;
 
-import javax.batch.api.chunk.listener.RetryProcessListener;
+import org.springframework.retry.RetryCallback;
+import org.springframework.retry.RetryContext;
+import org.springframework.retry.listener.RetryListenerSupport;
 
 import static ca.uhn.fhir.jpa.batch.config.BatchConstants.BULK_IMPORT_JOB_NAME;
 import static ca.uhn.fhir.jpa.batch.config.BatchConstants.BULK_IMPORT_PROCESSING_STEP;
@@ -193,11 +195,11 @@ public class BulkImportJobConfig {
 		return new BulkImportStepListener();
 	}
 
-	public static class ChunkAroundListener implements RetryProcessListener {
+	public static class ChunkAroundListener extends RetryListenerSupport {
 
 		@Override
-		public void onRetryProcessException(Object item, Exception ex) throws Exception {
-			throw ex;
+		public <T, E extends Throwable> void onError(RetryContext context, RetryCallback<T, E> callback, Throwable throwable) {
+			super.onError(context, callback, throwable);
 		}
 	}
 

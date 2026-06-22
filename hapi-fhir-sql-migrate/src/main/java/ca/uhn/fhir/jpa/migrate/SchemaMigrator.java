@@ -65,7 +65,7 @@ public class SchemaMigrator {
 	}
 
 	public void setCallbacks(List<Callback> theCallbacks) {
-		Assert.notNull(theCallbacks);
+		Assert.notNull(theCallbacks, "theCallbacks must not be null");
 		myCallbacks = theCallbacks;
 	}
 

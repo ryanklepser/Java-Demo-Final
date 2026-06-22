@@ -20,18 +20,6 @@ package ca.uhn.fhir.jpa.search;
  * #L%
  */
 
-import org.apache.lucene.analysis.core.KeywordTokenizerFactory;
-import org.apache.lucene.analysis.core.LowerCaseFilterFactory;
-import org.apache.lucene.analysis.core.StopFilterFactory;
-import org.apache.lucene.analysis.core.WhitespaceTokenizerFactory;
-import org.apache.lucene.analysis.miscellaneous.ASCIIFoldingFilterFactory;
-import org.apache.lucene.analysis.miscellaneous.WordDelimiterFilterFactory;
-import org.apache.lucene.analysis.ngram.EdgeNGramFilterFactory;
-import org.apache.lucene.analysis.ngram.NGramFilterFactory;
-import org.apache.lucene.analysis.pattern.PatternTokenizerFactory;
-import org.apache.lucene.analysis.phonetic.PhoneticFilterFactory;
-import org.apache.lucene.analysis.snowball.SnowballPorterFilterFactory;
-import org.apache.lucene.analysis.standard.StandardTokenizerFactory;
 import org.hibernate.search.backend.lucene.analysis.LuceneAnalysisConfigurationContext;
 import org.hibernate.search.backend.lucene.analysis.LuceneAnalysisConfigurer;
 import org.springframework.stereotype.Component;
@@ -49,52 +37,52 @@ public class HapiLuceneAnalysisConfigurer implements LuceneAnalysisConfigurer {
 	@Override
 	public void configure(LuceneAnalysisConfigurationContext theLuceneCtx) {
 		theLuceneCtx.analyzer("autocompleteEdgeAnalyzer").custom()
-			.tokenizer(PatternTokenizerFactory.class).param("pattern", "(.*)").param("group", "1")
-			.tokenFilter(LowerCaseFilterFactory.class)
-			.tokenFilter(StopFilterFactory.class)
-			.tokenFilter(EdgeNGramFilterFactory.class)
+			.tokenizer("pattern").param("pattern", "(.*)").param("group", "1")
+			.tokenFilter("lowercase")
+			.tokenFilter("stop")
+			.tokenFilter("edgeNGram")
 			.param("minGramSize", "3")
 			.param("maxGramSize", "50");
 
 		theLuceneCtx.analyzer("autocompletePhoneticAnalyzer").custom()
-			.tokenizer(StandardTokenizerFactory.class)
-			.tokenFilter(StopFilterFactory.class)
-			.tokenFilter(PhoneticFilterFactory.class).param("encoder", "DoubleMetaphone")
-			.tokenFilter(SnowballPorterFilterFactory.class).param("language", "English");
+			.tokenizer("standard")
+			.tokenFilter("stop")
+			.tokenFilter("phonetic").param("encoder", "DoubleMetaphone")
+			.tokenFilter("snowballPorter").param("language", "English");
 
 		theLuceneCtx.analyzer("autocompleteNGramAnalyzer").custom()
-			.tokenizer(StandardTokenizerFactory.class)
-			.tokenFilter(WordDelimiterFilterFactory.class)
-			.tokenFilter(LowerCaseFilterFactory.class)
-			.tokenFilter(NGramFilterFactory.class)
+			.tokenizer("standard")
+			.tokenFilter("wordDelimiter")
+			.tokenFilter("lowercase")
+			.tokenFilter("nGram")
 			.param("minGramSize", "3")
 			.param("maxGramSize", "20");
 
 		theLuceneCtx.analyzer("autocompleteWordEdgeAnalyzer").custom()
-			.tokenizer(StandardTokenizerFactory.class)
-			.tokenFilter(LowerCaseFilterFactory.class)
-			.tokenFilter(StopFilterFactory.class)
-			.tokenFilter(EdgeNGramFilterFactory.class)
+			.tokenizer("standard")
+			.tokenFilter("lowercase")
+			.tokenFilter("stop")
+			.tokenFilter("edgeNGram")
 			.param("minGramSize", "3")
 			.param("maxGramSize", "20");
 
 		theLuceneCtx.analyzer(STANDARD_ANALYZER).custom()
-			.tokenizer(StandardTokenizerFactory.class)
-			.tokenFilter(LowerCaseFilterFactory.class)
-			.tokenFilter(ASCIIFoldingFilterFactory.class);
+			.tokenizer("standard")
+			.tokenFilter("lowercase")
+			.tokenFilter("asciifolding");
 
 		theLuceneCtx.analyzer(NORM_STRING_ANALYZER).custom()
-			.tokenizer(KeywordTokenizerFactory.class)
-			.tokenFilter(LowerCaseFilterFactory.class)
-			.tokenFilter(ASCIIFoldingFilterFactory.class);
+			.tokenizer("keyword")
+			.tokenFilter("lowercase")
+			.tokenFilter("asciifolding");
 
 		theLuceneCtx.analyzer(EXACT_ANALYZER).custom()
-			.tokenizer(KeywordTokenizerFactory.class);
+			.tokenizer("keyword");
 
 		theLuceneCtx.analyzer("conceptParentPidsAnalyzer").custom()
-			.tokenizer(WhitespaceTokenizerFactory.class);
+			.tokenizer("whitespace");
 
 		theLuceneCtx.analyzer("termConceptPropertyAnalyzer").custom()
-			.tokenizer(WhitespaceTokenizerFactory.class);
+			.tokenizer("whitespace");
 	}
 }

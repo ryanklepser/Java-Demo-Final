@@ -85,7 +85,7 @@
 		</dependency>
 		<dependency>
 			<groupId>org.slf4j</groupId>
-			<artifactId>slf4j-android</artifactId>
+			<artifactId>slf4j-jdk14</artifactId>
 		</dependency>
 		<dependency>
 			<groupId>org.slf4j</groupId>
@@ -108,7 +108,7 @@
 				<artifactId>maven-failsafe-plugin</artifactId>
 				<configuration>
 					<classpathDependencyExcludes>
-						<dependencyExclude>org.slf4j:slf4j-android</dependencyExclude>
+						<dependencyExclude>org.slf4j:slf4j-jdk14</dependencyExclude>
 					</classpathDependencyExcludes>
 					<redirectTestOutputToFile>true</redirectTestOutputToFile>
 				</configuration>

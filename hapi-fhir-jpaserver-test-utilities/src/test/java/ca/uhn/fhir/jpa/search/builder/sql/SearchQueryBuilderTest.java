@@ -7,13 +7,12 @@ import ca.uhn.fhir.jpa.model.config.PartitionSettings;
 import ca.uhn.fhir.jpa.model.entity.ModelConfig;
 import ca.uhn.fhir.jpa.search.builder.predicate.ResourceTablePredicateBuilder;
 import com.google.common.collect.Lists;
-import org.hibernate.dialect.DerbyTenSevenDialect;
-import org.hibernate.dialect.MariaDB103Dialect;
-import org.hibernate.dialect.MySQL8Dialect;
-import org.hibernate.dialect.Oracle12cDialect;
-import org.hibernate.dialect.PostgreSQL95Dialect;
-import org.hibernate.dialect.SQLServer2005Dialect;
-import org.hibernate.dialect.SQLServer2012Dialect;
+import org.hibernate.dialect.DerbyDialect;
+import org.hibernate.dialect.MariaDBDialect;
+import org.hibernate.dialect.MySQLDialect;
+import org.hibernate.dialect.OracleDialect;
+import org.hibernate.dialect.PostgreSQLDialect;
+import org.hibernate.dialect.SQLServerDialect;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -54,7 +53,7 @@ public class SearchQueryBuilderTest {
 	public void testRangeSqlServer2005_NoSort() {
 
 		HibernatePropertiesProvider dialectProvider = new HibernatePropertiesProvider();
-		dialectProvider.setDialectForUnitTest(new SQLServer2005Dialect());
+		dialectProvider.setDialectForUnitTest(new SQLServerDialect());
 		SearchQueryBuilder builder = new SearchQueryBuilder(myFhirContext, myModelConfig, myPartitionSettings, myRequestPartitionId, "Patient", mySqlBuilderFactory, dialectProvider, false);
 		builder.addResourceIdsPredicate(Lists.newArrayList(500L, 501L));
 		GeneratedSql generated;
@@ -80,7 +79,7 @@ public class SearchQueryBuilderTest {
 	public void testRangeSqlServer2005_WithSort() {
 
 		HibernatePropertiesProvider dialectProvider = new HibernatePropertiesProvider();
-		dialectProvider.setDialectForUnitTest(new SQLServer2005Dialect());
+		dialectProvider.setDialectForUnitTest(new SQLServerDialect());
 		SearchQueryBuilder builder = new SearchQueryBuilder(myFhirContext, myModelConfig, myPartitionSettings, myRequestPartitionId, "Patient", mySqlBuilderFactory, dialectProvider, false);
 		builder.addResourceIdsPredicate(Lists.newArrayList(500L, 501L));
 		builder.addSortDate(builder.getOrCreateResourceTablePredicateBuilder().getColumnLastUpdated(), true);
@@ -111,7 +110,7 @@ public class SearchQueryBuilderTest {
 	public void testRangeSqlServer2012_NoSort() {
 
 		HibernatePropertiesProvider dialectProvider = new HibernatePropertiesProvider();
-		dialectProvider.setDialectForUnitTest(new SQLServer2012Dialect());
+		dialectProvider.setDialectForUnitTest(new SQLServerDialect());
 		SearchQueryBuilder builder = new SearchQueryBuilder(myFhirContext, myModelConfig, myPartitionSettings, myRequestPartitionId, "Patient", mySqlBuilderFactory, dialectProvider, false);
 		builder.addResourceIdsPredicate(Lists.newArrayList(500L, 501L));
 		GeneratedSql generated;
@@ -137,7 +136,7 @@ public class SearchQueryBuilderTest {
 	public void testRangeSqlServer2012_WithSort() {
 
 		HibernatePropertiesProvider dialectProvider = new HibernatePropertiesProvider();
-		dialectProvider.setDialectForUnitTest(new SQLServer2012Dialect());
+		dialectProvider.setDialectForUnitTest(new SQLServerDialect());
 		SearchQueryBuilder builder = new SearchQueryBuilder(myFhirContext, myModelConfig, myPartitionSettings, myRequestPartitionId, "Patient", mySqlBuilderFactory, dialectProvider, false);
 		builder.addResourceIdsPredicate(Lists.newArrayList(500L, 501L));
 		builder.addSortDate(builder.getOrCreateResourceTablePredicateBuilder().getColumnLastUpdated(), true);
@@ -167,7 +166,7 @@ public class SearchQueryBuilderTest {
 	public void testRangePostgreSQL95_NoSort() {
 
 		HibernatePropertiesProvider dialectProvider = new HibernatePropertiesProvider();
-		dialectProvider.setDialectForUnitTest(new PostgreSQL95Dialect());
+		dialectProvider.setDialectForUnitTest(new PostgreSQLDialect());
 		SearchQueryBuilder builder = new SearchQueryBuilder(myFhirContext, myModelConfig, myPartitionSettings, myRequestPartitionId, "Patient", mySqlBuilderFactory, dialectProvider, false);
 		builder.addResourceIdsPredicate(Lists.newArrayList(500L, 501L));
 		GeneratedSql generated;
@@ -193,7 +192,7 @@ public class SearchQueryBuilderTest {
 	public void testRangePostgreSQL95_WithSort() {
 
 		HibernatePropertiesProvider dialectProvider = new HibernatePropertiesProvider();
-		dialectProvider.setDialectForUnitTest(new PostgreSQL95Dialect());
+		dialectProvider.setDialectForUnitTest(new PostgreSQLDialect());
 		SearchQueryBuilder builder = new SearchQueryBuilder(myFhirContext, myModelConfig, myPartitionSettings, myRequestPartitionId, "Patient", mySqlBuilderFactory, dialectProvider, false);
 		builder.addResourceIdsPredicate(Lists.newArrayList(500L, 501L));
 		builder.addSortDate(builder.getOrCreateResourceTablePredicateBuilder().getColumnLastUpdated(), true);
@@ -220,7 +219,7 @@ public class SearchQueryBuilderTest {
 	public void testRangeOracle12c_NoSort() {
 
 		HibernatePropertiesProvider dialectProvider = new HibernatePropertiesProvider();
-		dialectProvider.setDialectForUnitTest(new Oracle12cDialect());
+		dialectProvider.setDialectForUnitTest(new OracleDialect());
 		SearchQueryBuilder builder = new SearchQueryBuilder(myFhirContext, myModelConfig, myPartitionSettings, myRequestPartitionId, "Patient", mySqlBuilderFactory, dialectProvider, false);
 		builder.addResourceIdsPredicate(Lists.newArrayList(500L, 501L));
 		GeneratedSql generated;
@@ -246,7 +245,7 @@ public class SearchQueryBuilderTest {
 	public void testRangeOracle12c_WithSort() {
 
 		HibernatePropertiesProvider dialectProvider = new HibernatePropertiesProvider();
-		dialectProvider.setDialectForUnitTest(new Oracle12cDialect());
+		dialectProvider.setDialectForUnitTest(new OracleDialect());
 		SearchQueryBuilder builder = new SearchQueryBuilder(myFhirContext, myModelConfig, myPartitionSettings, myRequestPartitionId, "Patient", mySqlBuilderFactory, dialectProvider, false);
 		builder.addResourceIdsPredicate(Lists.newArrayList(500L, 501L));
 		builder.addSortDate(builder.getOrCreateResourceTablePredicateBuilder().getColumnLastUpdated(), true);
@@ -273,7 +272,7 @@ public class SearchQueryBuilderTest {
 	public void testRangeMySQL8_NoSort() {
 
 		HibernatePropertiesProvider dialectProvider = new HibernatePropertiesProvider();
-		dialectProvider.setDialectForUnitTest(new MySQL8Dialect());
+		dialectProvider.setDialectForUnitTest(new MySQLDialect());
 		SearchQueryBuilder builder = new SearchQueryBuilder(myFhirContext, myModelConfig, myPartitionSettings, myRequestPartitionId, "Patient", mySqlBuilderFactory, dialectProvider, false);
 		builder.addResourceIdsPredicate(Lists.newArrayList(500L, 501L));
 		GeneratedSql generated;
@@ -299,7 +298,7 @@ public class SearchQueryBuilderTest {
 	public void testRangeMySQL8_WithSort() {
 
 		HibernatePropertiesProvider dialectProvider = new HibernatePropertiesProvider();
-		dialectProvider.setDialectForUnitTest(new MySQL8Dialect());
+		dialectProvider.setDialectForUnitTest(new MySQLDialect());
 		SearchQueryBuilder builder = new SearchQueryBuilder(myFhirContext, myModelConfig, myPartitionSettings, myRequestPartitionId, "Patient", mySqlBuilderFactory, dialectProvider, false);
 		builder.addResourceIdsPredicate(Lists.newArrayList(500L, 501L));
 		builder.addSortDate(builder.getOrCreateResourceTablePredicateBuilder().getColumnLastUpdated(), true);
@@ -330,7 +329,7 @@ public class SearchQueryBuilderTest {
 	public void testRangeMariaDB103_NoSort() {
 
 		HibernatePropertiesProvider dialectProvider = new HibernatePropertiesProvider();
-		dialectProvider.setDialectForUnitTest(new MariaDB103Dialect());
+		dialectProvider.setDialectForUnitTest(new MariaDBDialect());
 		SearchQueryBuilder builder = new SearchQueryBuilder(myFhirContext, myModelConfig, myPartitionSettings, myRequestPartitionId, "Patient", mySqlBuilderFactory, dialectProvider, false);
 		builder.addResourceIdsPredicate(Lists.newArrayList(500L, 501L));
 		GeneratedSql generated;
@@ -356,7 +355,7 @@ public class SearchQueryBuilderTest {
 	public void testRangeMariaDB103_WithSort() {
 
 		HibernatePropertiesProvider dialectProvider = new HibernatePropertiesProvider();
-		dialectProvider.setDialectForUnitTest(new MariaDB103Dialect());
+		dialectProvider.setDialectForUnitTest(new MariaDBDialect());
 		SearchQueryBuilder builder = new SearchQueryBuilder(myFhirContext, myModelConfig, myPartitionSettings, myRequestPartitionId, "Patient", mySqlBuilderFactory, dialectProvider, false);
 		builder.addResourceIdsPredicate(Lists.newArrayList(500L, 501L));
 		builder.addSortDate(builder.getOrCreateResourceTablePredicateBuilder().getColumnLastUpdated(), true);
@@ -387,7 +386,7 @@ public class SearchQueryBuilderTest {
 	public void testRangeDerbyTenSeven_NoSort() {
 
 		HibernatePropertiesProvider dialectProvider = new HibernatePropertiesProvider();
-		dialectProvider.setDialectForUnitTest(new DerbyTenSevenDialect());
+		dialectProvider.setDialectForUnitTest(new DerbyDialect());
 		SearchQueryBuilder builder = new SearchQueryBuilder(myFhirContext, myModelConfig, myPartitionSettings, myRequestPartitionId, "Patient", mySqlBuilderFactory, dialectProvider, false);
 		builder.addResourceIdsPredicate(Lists.newArrayList(500L, 501L));
 		GeneratedSql generated;
@@ -413,7 +412,7 @@ public class SearchQueryBuilderTest {
 	public void testRangeDerbyTenSeven_WithSort() {
 
 		HibernatePropertiesProvider dialectProvider = new HibernatePropertiesProvider();
-		dialectProvider.setDialectForUnitTest(new DerbyTenSevenDialect());
+		dialectProvider.setDialectForUnitTest(new DerbyDialect());
 		SearchQueryBuilder builder = new SearchQueryBuilder(myFhirContext, myModelConfig, myPartitionSettings, myRequestPartitionId, "Patient", mySqlBuilderFactory, dialectProvider, false);
 		builder.addResourceIdsPredicate(Lists.newArrayList(500L, 501L));
 		builder.addSortDate(builder.getOrCreateResourceTablePredicateBuilder().getColumnLastUpdated(), true);
